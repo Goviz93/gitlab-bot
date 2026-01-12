@@ -1,0 +1,91 @@
+version: "1.0"
+
+# ============================================================
+# Habilita/deshabilita el bot para este repositorio Master.
+# Si está en false, el bot ignorará todos los webhooks.
+# ============================================================
+enabled: true
+
+# Nombre lógico del repositorio Master (útil para logs).
+name: "administrador-master"
+
+# ============================================================
+# Configuración del repositorio Master
+# - url: URL SSH del master repo
+# - branch: rama que se usará como fuente para hacer merge a los forks
+# ============================================================
+repo:
+  url: "git@gitlab.com:norte70/master/administrador-master.git"
+  branch: "main"
+
+# ============================================================
+# Configuración de notificaciones para este repositorio Master
+#
+# - notify_success: notifica merges exitosos
+# - notify_errors: notifica errores (ideal activado siempre)
+#
+# El bot enviará estos mensajes al webhook Slack global
+# definido en config.yml
+# ============================================================
+notifications:
+  notify_success: true
+  notify_errors: true
+
+# ============================================================
+# Valores por defecto aplicables a todos los forks.
+# Estos valores pueden ser sobrescritos dentro de cada fork.
+#
+# - merge_strategy: cómo resolver conflictos ("theirs", "ours", "abort")
+# - retry_count: número de reintentos en caso de error temporal
+# - timeout_seconds: límite de tiempo para las operaciones git
+# - ignore_files: archivos que NO deben sobrescribirse en los forks
+# ============================================================
+defaults:
+  merge_strategy: "theirs"
+  retry_count: 3
+  timeout_seconds: 120
+  ignore_files:
+    - ".env"
+    - ".env-production"
+    - ".gitlab-bot.yml"
+    - ".gitlab-ci.yml"
+
+# ============================================================
+# Lista de forks asociados a este repositorio master.
+# Cada fork puede definir:
+#   - name: nombre lógico del fork
+#   - url: URL SSH del fork (requiere acceso SSH)
+#   - branch: rama del fork donde se aplicarán los merges
+#   - enabled: habilitar o deshabilitar sincronización para este fork
+#   - merge_strategy: sobrescribe el default si es necesario
+#   - retry_count: reintentos individuales
+#   - timeout_seconds: timeout específico
+#   - ignore_files: lista de archivos que este fork quiere preservar
+# ============================================================
+forks:
+  - name: "administrador-ceaa"
+    url: "git@gitlab.com:norte70/cea/administrador-ceaa.git"
+    branch: "main"   # Rama del fork donde se aplicará el merge
+    enabled: false
+    merge_strategy: "theirs"
+    retry_count: 3
+    timeout_seconds: 120
+    ignore_files:
+      - ".env"
+      - ".env-production"
+      - ".gitlab-bot.yml"
+      - ".gitlab-ci.yml"
+
+  - name: "administrador-coemere"
+    url: "git@gitlab.com:norte70/coemere/administrador-coemere.git"
+    branch: "main"   # Se puede cambiar a staging, develop, hotfix/123, etc.
+    enabled: false
+    merge_strategy: "theirs"
+    retry_count: 3
+    timeout_seconds: 120
+    ignore_files:
+      - ".env"
+      - ".env-production"
+      - ".gitlab-bot.yml"
+      - ".gitlab-ci.yml"
+

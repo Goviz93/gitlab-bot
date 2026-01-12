@@ -1,0 +1,93 @@
+version: "1.0"
+
+# ============================================================
+# Configuración general del GitLab Bot
+# ============================================================
+bot:
+  # Nombre del bot (para logs y encabezados de notificaciones)
+  name: "GitLab Bot"
+
+  # Entorno de ejecución (puede influir en logging)
+  environment: "production"    # production | staging | development
+
+
+# ============================================================
+# Autenticación SSH
+#
+# El bot SIEMPRE usa SSH para clonar, mergear y pushear.
+# La clave privada debe tener permisos 600.
+# ============================================================
+ssh:
+  key_path: "~/.ssh/bot-gitlab/gitlab-bot"
+
+
+# ============================================================
+# Configuración de Slack
+#
+# TODAS las notificaciones del bot se envían a un solo canal global.
+# Las URLs sensibles se mantienen fuera de los repos master.
+# ============================================================
+notifications:
+  slack:
+    enabled: true
+    webhook_url: "https://hooks.slack.com/services/-------/---------"
+
+
+# ============================================================
+# Worker Pool y sistema FIFO de jobs
+#
+# - max_workers: cuántos merges se procesan en paralelo
+# - queue_max_size: previene saturación en eventos masivos
+# - job_timeout: tiempo máximo para ejecutar un job completo
+# ============================================================
+workers:
+  max_workers: 4
+  queue_max_size: 200
+  job_timeout_seconds: 300
+
+
+# ============================================================
+# Logging centralizado
+#
+# - level: verbosidad del bot (DEBUG es muy detallado)
+# - app_log: operaciones normales
+# - error_log: merge conflicts, fallos, etc.
+# - console_output: logs también a stdout
+# ============================================================
+logging:
+  level: "INFO"             # DEBUG | INFO | WARNING | ERROR
+  app_log: "/bot/logs/app.log"
+  error_log: "/bot/logs/error.log"
+  max_size_mb: 20
+  backup_count: 5
+  console_output: true
+
+
+# ============================================================
+# Workspace del bot
+#
+# Aquí se clonan temporalmente los master repos y forks.
+# El bot reutiliza estos espacios para acelerar operaciones.
+# ============================================================
+paths:
+  workspace: "./workspace"
+  cache: "./cache"
+
+
+# ============================================================
+# Limpieza automática (opcional)
+#
+# - enabled: activa la limpieza periódica
+# - interval_hours: cada cuánto limpiar
+# - max_workspace_age_hours: elimina clones viejos
+# ============================================================
+cleanup:
+  enabled: true
+  interval_hours: 24
+  max_workspace_age_hours: 48
+
+watchdog:
+  interval_seconds: 30
+  webhook_url: "http://127.0.0.1:8080/health"
+  worker_heartbeat_file: "/opt/gitlab-bot/worker.heartbeat"
+  worker_stale_seconds: 60
