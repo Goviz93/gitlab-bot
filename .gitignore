@@ -1,0 +1,28 @@
+# =====================================
+# PyCharm / IntelliJ
+# =====================================
+.idea/
+
+# =====================================
+# Workspace del bot
+# Contendrá repos clonados de master y forks.
+# Nunca debe versionarse.
+# =====================================
+workspace/
+!workspace/.gitkeep
+
+# =====================================
+# Archivos temporales
+# =====================================
+__pycache__/
+*.pyc
+*.pyo
+*.tmp
+*.log
+
+# =====================================
+# Virtual environments (si existe uno local)
+# =====================================
+venv/
+.env/
+
